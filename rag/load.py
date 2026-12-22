@@ -3,10 +3,13 @@
 Turn every file in a folder into plain text "pages". Each page remembers
 where it came from (file name + page number) so answers can cite sources.
 """
+
 from pathlib import Path
-
 from pypdf import PdfReader
+from rag.utils.linkedinutils import load_linkedin
 
+def load_linkedin_documents(folder: str) -> list[dict]:
+    return load_linkedin(folder)
 
 def load_documents(folder: str) -> list[dict]:
     pages = []
