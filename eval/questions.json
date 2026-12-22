@@ -1,0 +1,20 @@
+[
+  {"question": "Which AI model provider does Rizzume use for generation?", "source": "Rizzume - Project Overview.pdf", "keywords": ["gemini"]},
+  {"question": "What frontend framework is Rizzume built with?", "source": "Rizzume - Project Overview.pdf", "keywords": ["react"]},
+  {"question": "What backend framework does Rizzume use?", "source": "Rizzume - Project Overview.pdf", "keywords": ["django"]},
+  {"question": "Which library runs background jobs and where is its queue stored?", "source": "Rizzume - Design.pdf", "keywords": ["procrastinate"]},
+  {"question": "What service handles accounts and login?", "source": "Rizzume - Design.pdf", "keywords": ["authcore"]},
+  {"question": "What signing algorithm do AuthCore tokens use?", "source": "Rizzume - Design.pdf", "keywords": ["rs256"]},
+  {"question": "Where does AuthCore publish its public keys?", "source": "Rizzume - Design.pdf", "keywords": ["jwks"]},
+  {"question": "What does AuthCore use Redis for?", "source": "Rizzume - Design.pdf", "keywords": ["rate limit"]},
+  {"question": "How is the LinkedIn data export handled so the ZIP never reaches the server?", "source": "Rizzume - Design.pdf", "keywords": ["csv"]},
+  {"question": "Which library reads resume DOCX files?", "source": "Rizzume - Design.pdf", "keywords": ["python-docx"]},
+  {"question": "Which editor component shows the LaTeX lines?", "source": "Rizzume - Design.pdf", "keywords": ["codemirror"]},
+  {"question": "What web server serves the streaming endpoints?", "source": "Rizzume - Design.pdf", "keywords": ["gunicorn"]},
+  {"question": "How many weeks does the plan say v1 takes to ship?", "source": "Rizzume - Project Plan.pdf", "keywords": ["12"]},
+  {"question": "How many people are on the team in the project plan?", "source": "Rizzume - Project Plan.pdf", "keywords": ["four", "4"]},
+  {"question": "When is the spike decision made?", "source": "Rizzume - Project Plan.pdf", "keywords": ["week 2", "w2"]},
+  {"question": "Does Rizzume ever invent facts in resume bullets?", "source": "Rizzume - Project Overview.pdf", "keywords": ["trace", "never"]},
+  {"question": "Which users get to use the server's Gemini key?", "source": "Rizzume - Design.pdf", "keywords": ["rizzume_key_emails", "key list", "owner"]},
+  {"question": "What is the capital of France?", "source": null, "keywords": ["don't know"]}
+]

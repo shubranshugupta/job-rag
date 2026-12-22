@@ -1,0 +1,6 @@
+numpy>=2.0
+pypdf>=5.0
+anthropic>=2.20
+# Neural embeddings (Step 3). Skip this line and use --embedder tfidf if you
+# want a tiny install; it pulls in PyTorch (~1 GB).
+sentence-transformers>=3.0

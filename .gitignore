@@ -1,0 +1,80 @@
+# --- API Keys & Secrets ---
+.env
+.env.*
+!.env.example
+secrets.toml
+*.pem
+*.key
+
+# --- Local Vector Stores & Indexes ---
+# ChromaDB, FAISS, LanceDB, Qdrant local storage
+chroma_db/
+.chroma/
+*.sqlite3
+*.db
+faiss_index/
+indexes/
+vectorstore/
+vector_db/
+*.faiss
+*.pkl
+*.index
+
+# --- RAG Documents, Uploads & Chunks ---
+# Ignore raw/private source documents and parsed outputs
+data/raw/
+data/processed/
+uploaded_files/
+docs_store/
+*.pdf
+*.docx
+# Uncomment below if you want to keep a specific sample doc tracked
+# !data/sample.pdf
+
+# --- Models & Cache (HuggingFace, Sentence-Transformers, Torch) ---
+.cache/
+models/
+checkpoints/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# --- Python & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Testing, Linters & Logs ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+logs/
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Miscellaneous ---
+data/
+profile.md
+index/
+output/
