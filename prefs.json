@@ -1,5 +1,5 @@
 {
-  "max_age_days": 30,
+  "max_age_days": 90,
   "watched": [
     {"platform": "greenhouse", "board": "okta", "company": "Okta"},
     {"platform": "greenhouse", "board": "mongodb", "company": "MongoDB"},
@@ -50,5 +50,14 @@
     {"platform": "ashby", "board": "elevenlabs", "company": "ElevenLabs"},
     {"platform": "ashby", "board": "harvey", "company": "Harvey"},
     {"platform": "ashby", "board": "spotdraft", "company": "SpotDraft"}
+  ],
+  "roles": ["Software Engineer", "Backend Engineer", "Java Developer"],
+  "cities": ["Bengaluru", "Pune", "hyderabad", "Gurgaon", "Noida"],
+  "remote": true,
+  "min_years": 0,
+  "max_years": 4,
+  "exclude_titles": [
+    "senior", "staff", "principal", "lead", "manager", "support", "technical services", 
+    "solutions", "designer"
   ]
 }
