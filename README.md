@@ -1,99 +1,146 @@
-# RAG starter: learn Retrieval-Augmented Generation from scratch
+# Job RAG: find jobs that fit your real experience
 
-A tiny RAG system in about 300 lines of plain Python, with no framework, so you
-can see every step. It ships with the four Rizzume PDFs in `data/` as sample
-data, plus 18 test questions about them.
+Job RAG builds one profile from your resumes, LinkedIn export and GitHub, collects open jobs from company
+job boards, and ranks them against that profile. An AI then scores the best matches, and each reason
+points to the item in your profile that supports it.
+
+It is written in plain Python with no RAG framework, so every step can be read and changed. It is a
+command-line tool for one person, and a learning step towards Rizzume, a resume-tailoring web app.
 
 ```
-question ──► embed ──► search index ──► top-k chunks ──► prompt + Claude ──► answer with [citations]
-                          ▲
-data/*.pdf ──► load ──► chunk ──► embed ──► index/   (built once by ingest.py)
+resumes, LinkedIn, GitHub ──► profile.md ──► search query ──┐
+                                                            ▼
+job boards ──► clean ──► index ──────────► filter ──► hybrid search ──► AI scoring ──► top 20 jobs
 ```
 
-## Setup (5 minutes)
+## Setup
+
+You need Python 3.11 or later.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-# Credentials for the Claude step (Step 5). Either:
-ant auth login                       # browser sign-in to the Claude Console, no key to copy
-# or
-export ANTHROPIC_API_KEY=sk-ant-...  # key from https://platform.claude.com
 ```
 
-Steps 1 to 4 and retrieval-only evaluation need no API key at all.
+This installs PyTorch, so the download is large. The embedding model is downloaded on first use.
+
+Create a `.env` file in the project folder:
+
+```
+GEMINI_API_KEY=your-key
+GITHUB_TOKEN=your-token
+```
+
+- `GEMINI_API_KEY` is needed only for AI scoring. Get a free one at <https://aistudio.google.com/apikey>.
+- `GITHUB_TOKEN` is optional. It raises GitHub's request limit.
+
+## Add your data
+
+| Folder | What to put there |
+|---|---|
+| `data/resume/` | Your resumes |
+| `data/linkedin/` | The ZIP from LinkedIn's "Get a copy of your data" |
+| `data/brag/` | Optional: notes on your achievements |
+| `data/other/` | Optional: other work documents |
+
+Resumes, notes and documents can be PDF, DOCX, TXT or MD. Scanned PDFs are skipped because they contain
+no text.
+
+Then edit `prefs.json` to describe the job you want:
+
+| Setting | Meaning |
+|---|---|
+| `watched` | Company boards to fetch: `platform` (`greenhouse`, `lever` or `ashby`), `board`, and an optional `company` name |
+| `max_age_days` | Ignore jobs posted longer ago than this |
+| `roles` | Job titles to search for |
+| `looking_for` | Your situation in a sentence, such as job type and start date. The AI reads this |
+| `cities`, `remote` | Where you can work |
+| `min_years`, `max_years` | The experience range you want |
+| `exclude_titles` | Hide jobs with these words in the title |
+
+The board name is in the address of a company's careers page, for example
+`job-boards.greenhouse.io/<board>`, `jobs.lever.co/<board>` or `jobs.ashbyhq.com/<board>`.
 
 ## Run it
 
+Run these from the project folder, in this order:
+
 ```bash
-python ingest.py                                   # build the index from data/
-python ask.py "How does login work in Rizzume?"    # search + answer with citations
-python ask.py                                      # interactive mode
-python evaluate.py                                 # score the whole system
+python scripts/scrape_github.py <github-username>   # 1. save your GitHub projects
+python -m rag.profile                               # 2. build profile.md
+python scripts/fetch_jobs.py                        # 3. download jobs
+python -m rag.jobs                                  # 4. clean and index the jobs
+python match.py                                     # 5. show and score the top 20
 ```
 
-Useful flags: `ask.py --no-llm` (retrieval only, free), `ask.py --show-prompt`
-(see exactly what Claude receives), `--k 6` (retrieve more chunks).
+**Read `profile.md` after step 2 and correct any mistakes.** Every later step trusts it. Running step 2
+again with `--force` replaces the file, including your corrections.
 
-## Learn it step by step
+For new jobs, repeat steps 3 to 5. If you change `watched` or `max_age_days`, do the same. After any other
+change to `prefs.json`, only step 5 is needed.
 
-Read each file, run the command next to it, and look at the output before
-moving on.
+Options for `match.py`:
 
-| Step | File | What to learn | Try this |
-|---|---|---|---|
-| 1. Load | `rag/load.py` | PDFs become text pages that remember their file and page number | `python -c "from rag.load import load_documents as l; p=l('data'); print(len(p)); print(p[0]['text'][:500])"` |
-| 2. Chunk | `rag/chunk.py` | Long text is cut into overlapping windows small enough to match one question | `python ingest.py --chunk-size 100` vs `--chunk-size 800`, then open `index/chunks.json` |
-| 3. Embed | `rag/embed.py` | Text becomes a vector; similar meaning means nearby vectors | Compare `--embedder tfidf` (keyword matching, written by hand) with the default `minilm` (neural) |
-| 4. Search | `rag/store.py` | Search is a dot product plus a sort; a vector DB is this, made fast | `python ask.py "Who can use the server's Gemini key?" --no-llm` and read the scores |
-| 5. Generate | `rag/generate.py` | Retrieved chunks are pasted into a prompt with "answer only from this context" | `python ask.py "What is the capital of France?" --show-prompt` should say it doesn't know |
-| 6. Evaluate | `evaluate.py` | Score retrieval and answers separately, so you know which half to fix | Change one setting, re-run, compare numbers |
-
-## Experiments worth doing
-
-Run `python evaluate.py --no-llm` after each change (it's free). Our results
-with the keyword embedder, as a baseline to beat:
-
-| Setting | Retrieval hit rate |
+| Option | What it does |
 |---|---|
-| `--embedder tfidf --chunk-size 300 --overlap 50` | 13/17 (76%) |
-| `--embedder tfidf --chunk-size 100 --overlap 20` | 10/17 (59%) |
-| `--embedder tfidf --chunk-size 600 --overlap 20` | 11/17 (65%) |
-| `--embedder minilm` (default) | run it and fill this in |
+| `--show-query` | Print the search query and stop |
+| `--no-llm` | Search only: no AI call and no key needed |
+| `--no-fresh` | Don't favour newer jobs |
+| `--model NAME` | Use another Gemini model |
+| `--profile FILE`, `--prefs FILE` | Use other input files |
 
-Then try:
+## How it works
 
-1. **Raise k**: `python evaluate.py --no-llm --k 8`. More chunks means more hits, but a longer, costlier prompt.
-2. **Break the prompt**: delete the "say you don't know" rule in `rag/generate.py` and ask about France again.
-3. **Add your own data**: drop resumes, notes or `.md`/`.txt` files into `data/`, re-run `ingest.py`, and write questions about them in `eval/questions.json`.
-4. **Look at the misses**: for each MISS, run that question with `ask.py --no-llm` and ask why the right chunk lost. Usually the question uses different words than the document ("frontend framework" vs "React + TypeScript"), which is exactly what neural embeddings and hybrid search fix.
-
-## What comes next (after you understand this)
-
-1. **Real vector store**: replace `rag/store.py` with pgvector in PostgreSQL (Rizzume already uses it) or Chroma.
-2. **Better retrieval**: hybrid search (keyword plus vector scores), metadata filters (by source or date), and a reranker on the top 20.
-3. **Smarter chunking**: split on headings and paragraphs instead of fixed word counts.
-4. **Many users**: put it behind a Django or FastAPI endpoint with AuthCore login, store a `user_id` on every chunk, and always filter searches by it so users only see their own data. Run ingestion as a background job.
-5. **Frameworks**: only now look at LlamaIndex or LangChain, and you'll recognise every piece they hide.
+1. **Profile.** Records from all sources are merged and duplicates removed. Each item gets a short ID, such
+   as `E1` for a job or `P2` for a project.
+2. **Jobs.** Listings from the three platforms are saved in one format. The code then removes HTML and
+   duplicates, and picks out cities, years of experience and skills.
+3. **Filter.** Jobs with the wrong location, experience range, age or title are removed.
+4. **Hybrid search.** Vector search (MiniLM) finds similar meaning, and keyword search (TF-IDF) finds exact
+   words. Reciprocal rank fusion joins the two lists, and newer jobs get a small boost.
+5. **AI scoring.** Gemini gives each top job a score, reasons and missing skills. The code drops any reason
+   that cites an ID not in the profile, and any "missing" skill the profile already has. Scores are saved,
+   so an unchanged job isn't scored twice.
 
 ## Files
 
 ```
-data/                  your documents (Rizzume PDFs included as samples)
-eval/questions.json    test questions with the expected source document and keywords
-rag/load.py            Step 1
-rag/chunk.py           Step 2
-rag/embed.py           Step 3 (TF-IDF by hand + MiniLM)
-rag/store.py           Step 4 (NumPy "vector database")
-rag/generate.py        Step 5 (Claude, model claude-opus-5-5)
-ingest.py              runs steps 1 to 4 and saves index/
-ask.py                 asks one question, or interactive mode
-evaluate.py            Step 6
+match.py                    builds the query, searches and prints the matches
+prefs.json                  the jobs you want
+scripts/scrape_github.py    GitHub projects → data/github/
+scripts/fetch_jobs.py       job boards → data/jobs/jobs.jsonl
+rag/load.py                 reads resumes, LinkedIn and other documents
+rag/utils/linkedinutils.py  reads the LinkedIn ZIP
+rag/chunk.py                splits long text
+rag/profile.py              merges everything into profile.md
+rag/jobs.py                 cleans and indexes the jobs
+rag/embed.py                MiniLM and TF-IDF vectors
+rag/store.py                saves and searches vectors with NumPy
+rag/search.py               filters and hybrid search
+rag/rerank.py               Gemini scoring and checks
 ```
 
-Note: the Claude call uses server-side refusal fallbacks (`fallbacks="default"`),
-so if a safety check declines a request it is retried on another model
-automatically. Rizzume itself uses Gemini; only `rag/generate.py` would change
-to swap providers.
+## Privacy
+
+- `data/`, `profile.md`, `index/`, `output/` and `.env` are ignored by git. `prefs.json` is **not**, so
+  don't put private details in it.
+- AI scoring sends your profile to Google. The name at the top and all links are removed first, but
+  employers, projects and education are sent. On Gemini's free tier, Google may use this data to improve
+  its products. Use `--no-llm` to keep your profile on your computer.
+
+## Limits
+
+- The city list covers India, and the skill list covers software. For other places or professions, edit
+  `CITIES` and `SKILLS` in `rag/jobs.py` and the remote-job rules in `rag/search.py`.
+- Only companies on Greenhouse, Lever or Ashby can be fetched.
+- Match quality hasn't been measured yet. The next step is to label 30 to 50 jobs by hand and check how
+  many of the top 10 are good matches.
+
+## Common problems
+
+| Problem | Fix |
+|---|---|
+| `No module named 'rag'` | Run the command from the project folder, using `python -m` where shown |
+| Gemini error 503 | Google's servers are busy. Try again later, or use `--no-llm` |
+| Few or no matches | Widen `cities`, the years range or `max_age_days`, or add more boards |
