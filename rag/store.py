@@ -43,7 +43,7 @@ class VectorStore:
     def load(cls, folder: str) -> "VectorStore":
         path = Path(folder)
         if not (path / "meta.json").exists():
-            raise SystemExit(f"No index in '{folder}'. Run: python ingest.py")
+            raise SystemExit(f"No index in '{folder}'. Run: python -m rag.jobs")
         meta = json.loads((path / "meta.json").read_text())
         if meta["embedder"] == "tfidf":
             embedder = TfidfEmbedder.from_json((path / "tfidf.json").read_text())
