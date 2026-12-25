@@ -51,13 +51,14 @@
     {"platform": "ashby", "board": "harvey", "company": "Harvey"},
     {"platform": "ashby", "board": "spotdraft", "company": "SpotDraft"}
   ],
-  "roles": ["Software Engineer", "Backend Engineer", "Java Developer"],
+  "roles": ["Software Engineer", "Backend Engineer", "Java Developer", "Software Engineer Intern"],
+  "looking_for": "Internships and full-time jobs in India. M.Tech student until July 2028.",
   "cities": ["Bengaluru", "Pune", "hyderabad", "Gurgaon", "Noida"],
   "remote": true,
   "min_years": 0,
   "max_years": 4,
   "exclude_titles": [
     "senior", "staff", "principal", "lead", "manager", "support", "technical services", 
-    "solutions", "designer"
+    "solutions", "designer", "tse"
   ]
 }

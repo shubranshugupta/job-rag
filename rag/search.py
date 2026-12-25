@@ -1,6 +1,6 @@
 """Task 8: narrow the job index down to the best few, with no AI call.
 
-  1. filter on metadata: city or remote, years of experience, age
+  1. filter on metadata: city or remote, years of experience, age, title words
   2. vector search (MiniLM): the same meaning in different words
   3. keyword search (TF-IDF): exact names such as "Kafka"
   4. fuse the two rankings with reciprocal rank fusion (RRF)
@@ -71,7 +71,13 @@ def age_ok(job: dict, prefs: dict) -> bool:
     return not limit or age is None or age <= limit
 
 
-FILTERS = {"location": location_ok, "years": years_ok, "age": age_ok}
+def title_ok(job: dict, prefs: dict) -> bool:
+    """False if the title has a word or phrase from "exclude_titles" (whole words, any case)."""
+    return not any(re.search(rf"(?<!\w){re.escape(words)}(?!\w)", job["title"], re.IGNORECASE)
+                   for words in prefs.get("exclude_titles", []))
+
+
+FILTERS = {"location": location_ok, "years": years_ok, "age": age_ok, "title": title_ok}
 
 
 def filter_jobs(jobs: list[dict], prefs: dict) -> list[int]:

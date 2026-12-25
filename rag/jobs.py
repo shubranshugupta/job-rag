@@ -95,6 +95,11 @@ YEARS_RE = re.compile(
     r"(?P<upto>\bup to\s+)?\b(?P<low>\d{1,2})\s*\+?\s*"
     r"(?:(?:-|–|—|to)\s*(?P<high>\d{1,2})\s*\+?\s*)?(?:years?|yrs?)\b", re.IGNORECASE)
 
+# "10+ years in software", "5+ years designing websites": experience, without using that word.
+YEARS_OF_WORK_RE = re.compile(
+    r"\s+(?:in(?!\s+(?:the\s+)?(?:business|industry|market|operation))|as|working|building|designing"
+    r"|developing|leading|managing)\b", re.IGNORECASE)
+
 # Titles that differ in one of these are different jobs, however similar they look.
 LEVEL_WORDS = {"i", "ii", "iii", "iv", "v", "1", "2", "3", "4", "5", "intern", "junior", "jr",
                "associate", "senior", "sr", "staff", "principal", "lead", "manager", "director", "head"}
@@ -119,7 +124,8 @@ def find_years(text: str) -> tuple[int | None, int | None]:
     '3-5 years' -> (3, 5), '5+ years' -> (5, None), nothing found -> (None, None)."""
     for m in YEARS_RE.finditer(text):
         nearby = text[max(0, m.start() - 60): m.end() + 80].lower()
-        if "experience" not in nearby:         # "a 10 year old company", "4 years degree"
+        of_work = "+" in m[0] and YEARS_OF_WORK_RE.match(text, m.end())
+        if "experience" not in nearby and not of_work:   # "a 10 year old company", "4 years degree"
             continue
         low = int(m["low"])
         high = int(m["high"]) if m["high"] else None
