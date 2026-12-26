@@ -1,0 +1,187 @@
+{
+ "greenhouse:elastic:8501881": {
+  "good": false,
+  "title": "Backend Software Engineer - Response Ops (Application Experience)",
+  "company": "Elastic"
+ },
+ "greenhouse:mongodb:8267099": {
+  "good": false,
+  "title": "2027 - Summer Software Engineer Intern, Dublin",
+  "company": "MongoDB"
+ },
+ "greenhouse:sigmoid:8951153002": {
+  "good": true,
+  "title": "Data Scientist",
+  "company": "Sigmoid"
+ },
+ "greenhouse:okta:8458119": {
+  "good": false,
+  "title": "Senior Software Engineer, Authn B2C Login - Social Connections (Auth0)",
+  "company": "Okta"
+ },
+ "greenhouse:elastic:8493942": {
+  "good": false,
+  "title": "Backend Software Engineer - Response Ops (Application Experience)",
+  "company": "Elastic"
+ },
+ "greenhouse:towerresearchcapital:8312239": {
+  "good": true,
+  "title": "Reliability Engineer II",
+  "company": "Tower Research Capital"
+ },
+ "greenhouse:sigmoid:8936067002": {
+  "good": false,
+  "title": "DataOps Engineer I",
+  "company": "Sigmoid"
+ },
+ "greenhouse:mongodb:8333589": {
+  "good": true,
+  "title": "Application engineer",
+  "company": "MongoDB"
+ },
+ "greenhouse:zoominfo:8822475002": {
+  "good": false,
+  "title": "Senior Software Engineer",
+  "company": "ZoomInfo"
+ },
+ "greenhouse:purestorage:8419019": {
+  "good": false,
+  "title": "Software Engineer, Digital Commerce Acceleration",
+  "company": "Everpure"
+ },
+ "ashby:clickhouse:8d7ef0a5-5a0a-4598-b39d-c4c0ac011547": {
+  "good": false,
+  "title": "Senior Full Stack Software Engineer - Postgres",
+  "company": "ClickHouse"
+ },
+ "greenhouse:mongodb:8306658": {
+  "good": false,
+  "title": "Software Engineer 3, Search Developer and Agentic Experience",
+  "company": "MongoDB"
+ },
+ "lever:hevodata:3d380ee9-dc7e-4b84-ab18-6558eafd3f45": {
+  "good": false,
+  "title": "Platform Engineer III",
+  "company": "Hevo Data"
+ },
+ "greenhouse:sigmoid:8936127002": {
+  "good": false,
+  "title": "DataOps / MLOps Engineer II",
+  "company": "Sigmoid"
+ },
+ "greenhouse:zoominfo:8879298002": {
+  "good": false,
+  "title": "Senior Software Engineer, Mobile Engineer",
+  "company": "ZoomInfo"
+ },
+ "greenhouse:imc:5012854101": {
+  "good": false,
+  "title": "Java Software Engineer",
+  "company": "IMC Trading"
+ },
+ "greenhouse:okta:8317731": {
+  "good": false,
+  "title": "Senior Software Engineer - Full Stack",
+  "company": "Okta"
+ },
+ "greenhouse:purestorage:8440467": {
+  "good": false,
+  "title": "Senior Analytics Platform Engineer (React)",
+  "company": "Everpure"
+ },
+ "greenhouse:mongodb:8323897": {
+  "good": false,
+  "title": "Senior Software Engineer",
+  "company": "MongoDB"
+ },
+ "lever:hevodata:4eccaf98-ba19-42ea-b040-e0976d4dadfe": {
+  "good": true,
+  "title": "Associate SDE",
+  "company": "Hevo Data"
+ },
+ "greenhouse:mongodb:8221290": {
+  "good": true,
+  "title": "Software Engineer 3 - Enterprise Architecture",
+  "company": "MongoDB"
+ },
+ "greenhouse:mongodb:8415284": {
+  "good": true,
+  "title": "Software Engineer 3- Atlas Clusters",
+  "company": "MongoDB"
+ },
+ "greenhouse:mongodb:8464409": {
+  "good": false,
+  "title": "Solutions Architect",
+  "company": "MongoDB"
+ },
+ "greenhouse:rubrik:8405589": {
+  "good": true,
+  "title": "Software Engineer - Enterprise Apps",
+  "company": "Rubrik"
+ },
+ "greenhouse:okta:8239244": {
+  "good": false,
+  "title": "Senior Fullstack Engineer (Java Heavy + Front End)",
+  "company": "Okta"
+ },
+ "greenhouse:smartsheet:8317352": {
+  "good": true,
+  "title": "Software Engineer - Full Stack",
+  "company": "Smartsheet"
+ },
+ "greenhouse:databricks:8998855002": {
+  "good": false,
+  "title": "Workday Integration Developer",
+  "company": "Databricks"
+ },
+ "greenhouse:zscaler:5241708007": {
+  "good": false,
+  "title": "Sr. Staff Software Engineer (Full-Stack)",
+  "company": "Zscaler"
+ },
+ "greenhouse:elastic:8372378": {
+  "good": false,
+  "title": "Senior Software Engineer (TypeScript, Node) - SSC",
+  "company": "Elastic"
+ },
+ "greenhouse:imc:4796143101": {
+  "good": false,
+  "title": "Software Engineer, Early Career",
+  "company": "IMC Trading"
+ },
+ "greenhouse:databricks:8876613002": {
+  "good": true,
+  "title": "Forward Deployed Engineer (FDE)",
+  "company": "Databricks"
+ },
+ "greenhouse:sigmoid:8970313002": {
+  "good": false,
+  "title": "Associate Lead Data Scientist - AI Engineer",
+  "company": "Sigmoid"
+ },
+ "ashby:openai:341a5ad4-9134-4bad-88e1-2ce0f70bf519": {
+  "good": false,
+  "title": "Software Engineer, Backend — Dots",
+  "company": "OpenAI"
+ },
+ "greenhouse:purestorage:8485649": {
+  "good": false,
+  "title": "Senior Cloud Applications Engineer",
+  "company": "Everpure"
+ },
+ "greenhouse:zoominfo:8988037002": {
+  "good": false,
+  "title": "Software Engineer III - PA 126",
+  "company": "ZoomInfo"
+ },
+ "greenhouse:sigmoid:8936113002": {
+  "good": false,
+  "title": "DataOps Engineer II",
+  "company": "Sigmoid"
+ },
+ "greenhouse:purestorage:8476128": {
+  "good": false,
+  "title": "Devops Engineer",
+  "company": "Everpure"
+ }
+}

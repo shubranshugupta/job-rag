@@ -100,18 +100,26 @@ def _ranks(store: VectorStore, query: str, rows: list[int]) -> dict[int, int]:
     return {rows[i]: rank for rank, i in enumerate(order, 1)}
 
 
-def hybrid_search(query: str, prefs: dict, fresh: bool = True) -> list[dict]:
-    """The best KEEP jobs, each with its vector_rank, keyword_rank and score."""
-    vector_store, keyword_store = VectorStore.load(INDEX_DIR), VectorStore.load(TFIDF_DIR)
-    jobs = vector_store.chunks
-    if [j["id"] for j in jobs] != [j["id"] for j in keyword_store.chunks]:
+def load_stores() -> dict[str, VectorStore]:
+    """Both job indexes. They must hold the same jobs in the same order."""
+    stores = {"vector": VectorStore.load(INDEX_DIR), "keyword": VectorStore.load(TFIDF_DIR)}
+    if [j["id"] for j in stores["vector"].chunks] != [j["id"] for j in stores["keyword"].chunks]:
         raise SystemExit("The two job indexes don't match. Rebuild them: python -m rag.jobs")
+    return stores
 
-    rows = filter_jobs(jobs, prefs)
+
+def hybrid_search(query: str, prefs: dict, fresh: bool = True, filters: bool = True,
+                  methods: tuple = ("vector", "keyword"), stores: dict | None = None) -> list[dict]:
+    """The best KEEP jobs, each with its vector_rank, keyword_rank and score.
+    evaluate.py switches parts off with filters and methods, and loads the stores only once."""
+    stores = stores or load_stores()
+    jobs = stores["vector"].chunks
+
+    rows = filter_jobs(jobs, prefs) if filters else list(range(len(jobs)))
     if not rows:
         return []
-    vector_ranks = _ranks(vector_store, query, rows)
-    keyword_ranks = _ranks(keyword_store, query, rows)
+    vector_ranks = _ranks(stores["vector"], query, rows) if "vector" in methods else {}
+    keyword_ranks = _ranks(stores["keyword"], query, rows) if "keyword" in methods else {}
 
     results = []
     for row in vector_ranks.keys() | keyword_ranks.keys():

@@ -90,6 +90,17 @@ Options for `match.py`:
 | `--model NAME` | Use another Gemini model |
 | `--profile FILE`, `--prefs FILE` | Use other input files |
 
+## Measure the matching
+
+```bash
+python evaluate.py --label     # answer y or n: would you apply for this job?
+python evaluate.py             # precision@10 for each search setup
+```
+
+Precision@10 is how many of the top 10 jobs you marked as a good fit. Labels are saved in
+`eval/labels.json` and each result table is added to `eval/results.md`. Add `--no-llm` to both commands to
+test only the setups that need no key.
+
 ## How it works
 
 1. **Profile.** Records from all sources are merged and duplicates removed. Each item gets a short ID, such
@@ -107,6 +118,7 @@ Options for `match.py`:
 
 ```
 match.py                    builds the query, searches and prints the matches
+evaluate.py                 compares search setups using your labels
 prefs.json                  the jobs you want
 scripts/scrape_github.py    GitHub projects → data/github/
 scripts/fetch_jobs.py       job boards → data/jobs/jobs.jsonl
